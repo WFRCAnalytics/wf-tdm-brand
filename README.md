@@ -325,6 +325,7 @@ _extensions/WFRCAnalytics/wf-tdm-brand/
     │   └── wf-tdm-{light,dark}.theme   syntax highlighting palettes (Pandoc format)
     ├── fonts/                    Poppins, Inter, Fira Code (woff2 and ttf)
     ├── charts/                   R, Python and Observable JS helpers
+    ├── js/                       a11y-fixes.html (accessibility repairs), page-nav.html (previous / next links from the navbar menus)
     └── logo/
 ```
 
