@@ -19,7 +19,7 @@
 //   4  Scorecard trends check list (.wf-tdm-sct-*)
 //   5  Step and section checks (.wf-tdm-stepchk*, .wf-tdm-secchk*)
 //   6  Report page tables: calibration factors, emissions inputs, sensitivity,
-//      VMT trends (.wf-tdm-cf-*, -ei-*, -sens-*, -vt-*)
+//      VMT trends, investigations (.wf-tdm-cf-*, -ei-*, -sens-*, -vt-*, -inv-*)
 //   7  Report chart grids (dumbbell and segment grids)
 // =============================================================================
 
@@ -316,6 +316,14 @@ a.wf-tdm-stepchk-limits { color: inherit; text-decoration: underline dotted; }
 .wf-tdm-vt-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wf-tdm-vt-table tr.wf-tdm-vt-total td { font-weight: 600; border-top: 1px solid $wf-tdm-line-strong; }
 .wf-tdm-vt-muted { color: $wf-tdm-ink-2; font-size: 0.8rem; }
+
+// Investigation run tables
+.wf-tdm-inv-table { border-collapse: collapse; font-size: 0.88rem; width: 100%; margin-bottom: 1rem; }
+.wf-tdm-inv-table th, .wf-tdm-inv-table td { padding: 4px 8px; border-bottom: 1px solid $wf-tdm-line; text-align: left; vertical-align: top; }
+.wf-tdm-inv-num td:not(:first-child), .wf-tdm-inv-num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.wf-tdm-inv-muted { color: $wf-tdm-ink-2; font-size: 0.85rem; }
+.wf-tdm-inv-switch { font-family: $font-family-monospace; font-size: 0.78rem; max-width: 26rem; }
+.wf-tdm-inv-desc { font-size: 0.85rem; max-width: 40rem; margin-top: 4px; }
 
 // ── 7  Report chart grids ────────────────────────────────────────────────────
 // Small-multiple dumbbell charts: three across (trip purposes) or two (transit modes)
