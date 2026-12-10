@@ -89,6 +89,17 @@ def test_scss_only_uses_palette_names_brand_yml_defines(brand):
             assert name in known, f"{scss.name} uses $brand-{name}, which brand.yml does not define"
 
 
+def test_shared_theme_lists_the_same_layers_as_the_extension():
+    # Sites take their theme from wf-tdm-shared.yml (plain `format: html`), the extension's own
+    # format from _extension.yml: a layer added to one list only is missing from half the sites.
+    ext = load("_extension.yml")["contributes"]["formats"]["html"]["theme"]
+    shared = load("wf-tdm-shared.yml")["format"]["html"]["theme"]
+    for mode in ("light", "dark"):
+        assert [Path(p).name for p in shared[mode]] == [Path(p).name for p in ext[mode]], f"{mode} theme layers differ"
+        for layer in shared[mode]:
+            assert layer == "brand" or (EXT.parents[2] / layer).is_file(), f"{layer} is missing"
+
+
 def test_offline_brand_points_at_font_files_that_exist():
     offline = load("brand-offline.yml")
     files = [f["path"] for fam in offline["typography"]["fonts"] for f in fam["files"]]
