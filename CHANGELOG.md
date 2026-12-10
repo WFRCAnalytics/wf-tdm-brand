@@ -2,6 +2,10 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.2.0** — Run slider; partner logos in the footer.
+- **The run selector is a slider** (`.wf-tdm-run-slider`, in `wf-tdm-report.scss` section 2): step buttons and the run's ID, a track with one tick per run (release runs starred, `.wf-tdm-run-star`), tick labels, and the selected run's description, release and position to the right (`.wf-tdm-run-info`). A transparent native range input sits on the track, so keyboard, touch and screen readers get a real slider. `.wf-tdm-run-subnav-input` and `.wf-tdm-run-subnav-note` (the old dropdown) are removed.
+- **Partner logos in the footer** (`.wf-tdm-partner-logos`, in `wf-tdm-overrides.scss`): for a site with top-bar menus and no sidebar, a span around the WFRC + MAG logos in `website.page-footer.center` sets them on a white chip.
+
 **1.1.0** — Report components, moved here from WF-TDM-Calibration so every WF-TDM report site can use them.
 - **New layer `assets/theme/wf-tdm-report.scss`**, after `wf-tdm-overrides.scss` in both theme lists (`_extension.yml` and `wf-tdm-shared.yml`): the run selector bar (`.wf-tdm-run-bar`, `.wf-tdm-run-subnav`), check status dots (`.wf-tdm-status-dot` with `.wf-tdm-status-good|watch|off|neutral|na`), the scorecard (`.wf-tdm-sc-*`) and its trends list (`.wf-tdm-sct-*`), step and section checks (`.wf-tdm-stepchk*`, `.wf-tdm-secchk*`), report tables (`.wf-tdm-cf-*`, `-ei-*`, `-sens-*`, `-vt-*`, `-inv-*`) and chart grids (`.wf-tdm-dumbbell-grid-2|3`, `.wf-tdm-segment-*`). Colors are roles, so all of it follows dark mode.
 - **Status colors in `brand.yml`**: `wf-tdm-status-good|watch|off|neutral` (the same fills in both modes, each 3:1 or more against its glyph) and `wf-tdm-better|worse` with `-light` versions for dark mode. Roles `$wf-tdm-good`, `-watch`, `-off`, `-neutral` (each with `-ink`), `-better` and `-worse`; CSS variables `--wf-tdm-status-*`, `--wf-tdm-better`, `--wf-tdm-worse` and `--wf-tdm-line-strong` for OJS.
