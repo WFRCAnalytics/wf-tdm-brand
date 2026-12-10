@@ -320,6 +320,7 @@ _extensions/WFRCAnalytics/wf-tdm-brand/
     │   ├── wf-tdm-light.scss       role map for light: each role points at a brand.yml palette name
     │   ├── wf-tdm-dark.scss        role map for dark
     │   ├── wf-tdm-overrides.scss   every Quarto component rule, written once for both modes
+    │   ├── wf-tdm-report.scss      report components: run bar, check status, scorecards, step checks
     │   ├── wf-tdm-revealjs.scss    slide shape
     │   └── wf-tdm-{light,dark}.theme   syntax highlighting palettes (Pandoc format)
     ├── fonts/                    Poppins, Inter, Fira Code (woff2 and ttf)
@@ -329,7 +330,7 @@ _extensions/WFRCAnalytics/wf-tdm-brand/
 
 The repo root is the starter project (`_quarto.yml`, `index.qmd`). `_quarto-docs.yml` is the profile that adds the documentation pages for this repo's own site; `.quartoignore` keeps them out of new sites.
 
-**Theme layers**, low to high priority: `wf-tdm.scss`, `wf-tdm-light|dark.scss`, `wf-tdm-overrides.scss`, then the `brand` keyword. Putting `brand` last is what makes `$brand-*` Sass variables (and `$primary`, `$background`) available in the files above it, so the SCSS never writes a hex code.
+**Theme layers**, low to high priority: `wf-tdm.scss`, `wf-tdm-light|dark.scss`, `wf-tdm-overrides.scss`, `wf-tdm-report.scss`, then the `brand` keyword. Putting `brand` last is what makes `$brand-*` Sass variables (and `$primary`, `$background`) available in the files above it, so the SCSS never writes a hex code.
 
 **One source for colors.** `brand.yml` defines the palette. Quarto turns every entry into `$brand-<name>` for Sass and `--brand-<name>` for CSS. The mode files map *roles* (surface, line, heading, link, action, callout colors) to those names. `wf-tdm-overrides.scss` uses only roles, which is why it has almost no light/dark branching.
 
@@ -387,6 +388,7 @@ The extension keeps `axe: true` on. In a pass over the preview pages and real si
 | A color, logo or font | `brand.yml` (and the `.theme` files if it is a syntax color), then `python scripts/build-brand-variants.py` |
 | Which palette name a role uses | `wf-tdm-light.scss`, `wf-tdm-dark.scss` |
 | How a Quarto component looks | `wf-tdm-overrides.scss` (sections are numbered at the top) |
+| How a report component looks (run bar, check status, scorecard, step checks) | `wf-tdm-report.scss` (sections are numbered at the top) |
 | How slides look | `wf-tdm-revealjs.scss` |
 | Layout or sizing that is the same in both modes | `wf-tdm.scss` |
 | Org-wide site defaults | `wf-tdm-shared.yml` (and keep `_extension.yml`'s theme list in step) |
