@@ -2,6 +2,11 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.4.0** — Geography tables; quieter slider focus; chart legend titles fixed.
+- **Fix: `.title` scoped to the page title** (`h1.title`, `.quarto-title .title`) in `wf-tdm-overrides.scss`. The bare `.title` rule (from wfrc-brand) also sized d3 color-legend titles (`<text class="title">`) at 2.25rem.
+- **`.wf-tdm-geo-table`** (`wf-tdm-report.scss` section 6): one small table per county or region, its name in a vertical strip (`.wf-tdm-geo-table-label`) and a subtotal row (`tr.is-total`), both in a light-orange tint of the accent.
+- **Run slider focus**: keyboard focus now turns the slider's thumb orange (the accent) with a soft ring, instead of drawing an outline around the whole slider.
+
 **1.3.0** — Phase bands on the run slider.
 - **`.wf-tdm-run-phases` / `.wf-tdm-run-phase`** (`wf-tdm-report.scss` section 2): labelled bands under the slider's tick labels, one per stretch of runs that share a phase; the selected run's band is highlighted (`.is-current`). Hidden on phones, like the tick labels.
 
