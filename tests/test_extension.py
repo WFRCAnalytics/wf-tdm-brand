@@ -116,14 +116,14 @@ def test_flat_brand_has_no_light_dark_pairs():
 def test_flat_brand_validates_against_the_brand_yml_schema():
     brand_yml = pytest.importorskip("brand_yml")
     parsed = brand_yml.Brand.from_yaml(EXT / "brand-flat.yml")
-    assert parsed.color.primary == "#00395B"
+    assert parsed.color.primary == "#385D90"
 
 
 def test_flat_brand_builds_a_shiny_theme():
     pytest.importorskip("sass")
     shiny = pytest.importorskip("shiny")
     css = shiny.ui.Theme.from_brand(str(EXT / "brand-flat.yml")).to_css()
-    assert "#00395b" in css.lower()
+    assert "#385d90" in css.lower()
     assert "poppins" in css.lower()
 
 

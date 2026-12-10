@@ -344,8 +344,8 @@ The two exceptions are the Pandoc syntax themes (`.theme` JSON cannot reference 
 | Card (`--wf-tdm-card-bg`) / card border (`--wf-tdm-card-line`) | `#E8F5FA` / `#A5CEDD` | `#17384F` / `#2F6286` |
 | Text / secondary text | `#16232C` / `#4F5E69` | `#E8EEF2` / `#A3B8C6` |
 | Hairline | `#D9E0E5` | `#264A63` |
-| Heading 1 / headings 2–6 | `#00395B` / `#2C6788` | `#BFE6F5` / `#8FCBE6` |
-| Link / hover | `#00395B` / `#00799F` | `#5CC4E8` / `#A6E0F3` |
+| Heading 1 / headings 2–6 | `#385D90` / `#2C6788` | `#BFE6F5` / `#8FCBE6` |
+| Link / hover | `#385D90` / `#00799F` | `#5CC4E8` / `#A6E0F3` |
 | Action (buttons) | `#00799F` | `#5CC4E8` |
 | Bright blue (rules, focus rings, large fills) | `#0093C5` | `#0093C5` |
 | Brick accent / brick that holds white text | `#C85327` / `#B4461F` | `#E06A3A` / `#8F3A1C` |

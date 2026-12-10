@@ -93,7 +93,7 @@ The helpers read these from `brand.yml`: `wf-tdm-charts.R` (ggplot2), `wf_tdm_ch
 .bg-logos figcaption { font-size: 0.8rem; margin-top: 0.4rem; color: var(--wf-tdm-ink-2); }
 .bg-chip { background: #fff; border: 1px solid var(--wf-tdm-line); border-radius: 10px; padding: 1.25rem; display: flex; align-items: center; justify-content: center; min-height: 120px; }
 .bg-chip img { max-width: 100%; max-height: 90px; }
-.bg-chip-dark { background: #00395b; }
+.bg-chip-dark { background: #385d90; }
 </style>
 <script>
 function drawBrandGuide() {

@@ -115,7 +115,7 @@ ok "no Invalid URI warning, the social card is the WF-TDM image, and no zenscrol
 
 # 3. The theme is applied: brand colors reach the compiled CSS and the footer links resolve.
 css="$(ls _site/site_libs/bootstrap/bootstrap-*.min.css | grep -v dark | head -1)"
-grep -qi "00395b" "$css" || fail "brand navy is not in the compiled CSS"
+grep -qi "385d90" "$css" || fail "brand navy is not in the compiled CSS"
 grep -q 'href="https://wfrcanalytics.github.io/contact/"' _site/index.html || fail "footer Contact link does not go to the org page"
 grep -q 'href="https://wfrcanalytics.github.io/terms/"' _site/index.html || fail "footer Terms of use link does not go to the org page"
 grep -qF 'svg[class^=plot-]{color:inherit !important}' "$css" || fail "Observable Plot text no longer follows the theme (a chart with its own style.color is unreadable in dark mode)"
