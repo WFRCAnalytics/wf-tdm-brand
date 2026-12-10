@@ -1,0 +1,109 @@
+---
+title: "WF-TDM landing page preview"
+pagetitle: "Landing preview"
+toc: false
+title-block-banner: false
+listing:
+  id: related
+  type: grid
+  image-height: 84px
+  categories: false
+  fields: [image, title, description, categories]
+  contents:
+    - title: Technical documentation
+      description: Scoring weights, data sources and validation.
+      path: example.qmd
+      image: _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/mid.svg
+      categories: [Docs]
+    - title: Dashboard
+      description: Gap scores by corridor with equity overlays.
+      path: example-dashboard.qmd
+      image: _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/bright.svg
+      categories: [App]
+---
+
+::: {.wf-tdm-hero .column-screen}
+# Finding the gaps in the Wasatch Front [bike network.]{.accent}
+
+A data-driven look at where protected bike facilities end, who lives beyond them, and which short connections would link the most people to jobs and transit.
+
+[Open the dashboard](#){.btn .btn-light} [Read the methods](#){.btn .btn-outline-light}
+
+[Active transportation]{.wf-tdm-chip} [R]{.wf-tdm-chip} [Python]{.wf-tdm-chip} [Updated Oct 2026]{.wf-tdm-chip}
+:::
+
+::: {.wf-tdm-band .column-screen}
+## What's in this project
+
+::: {.wf-tdm-blocks}
+::: {.wf-tdm-block}
+### Dashboard
+
+Filter gaps by county and facility type. Rank connections by people reached.
+
+[Open dashboard](#){.btn .btn-sm}
+:::
+
+::: {.wf-tdm-block .mid}
+### Technical documentation
+
+Network build, gap definition, scoring weights and validation.
+
+[Read the docs](#){.btn .btn-sm}
+:::
+
+::: {.wf-tdm-block .brick}
+### Data and code
+
+GeoPackage and CSV downloads, plus the Quarto source for every figure.
+
+[Get the data](#){.btn .btn-sm}
+:::
+:::
+:::
+
+
+::: {.wf-tdm-band-alt .column-screen}
+## The question this answers
+
+Most of the region's bike lanes are short. A rider who starts on a protected lane often meets a gap within a mile.
+
+::: {.wf-tdm-keyfacts}
+::: {}
+**412**
+gaps scored
+:::
+::: {}
+**38**
+priority links
+:::
+::: {}
+**6**
+counties
+:::
+:::
+
+
+## Recent updates
+
+::: {.wf-tdm-updates}
+[Oct 21]{.wf-tdm-date} Gap scores rebuilt with 2025 parcel data
+
+[Oct 02]{.wf-tdm-date} Equity-priority overlay added to the dashboard
+
+[Sep 11]{.wf-tdm-date} Methods page now documents scoring weights
+:::
+
+## Related work
+
+The cards below sit on the `.wf-tdm-band-alt` band; the card surface (`--wf-tdm-card-bg`) keeps them apart from it in both modes.
+
+::: {#related}
+:::
+
+:::
+
+::: {.callout-note}
+## Footer links
+The footer's Contact and Terms of use links go to the pages on wfrcanalytics.github.io, which are maintained once for every site.
+:::

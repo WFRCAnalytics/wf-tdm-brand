@@ -1,0 +1,216 @@
+---
+title: "WF-TDM brand preview"
+subtitle: "Every component the theme styles, on one page"
+title-block-banner: true
+toc: true
+listing:
+  - id: demo-grid
+    type: grid
+    image-height: 84px
+    categories: false
+    fields: [image, title, description, categories]
+    contents:
+      - title: Reliability atlas
+        description: Planning Time Index by corridor and period.
+        path: example-dashboard.qmd
+        image: _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/navy.svg
+        categories: [Live, App]
+      - title: Gap scoring model
+        description: Pedestrian network gaps ranked by people reached.
+        path: example-landing.qmd
+        image: _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/brick.svg
+        categories: [Archive, Model]
+      - title: Boardings explorer
+        description: Weekday boardings by route and mode.
+        path: example.qmd
+        image: _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/teal.svg
+        categories: [Live, Data]
+  - id: demo-table
+    type: table
+    fields: [title, description, categories]
+    sort-ui: false
+    filter-ui: false
+    contents:
+      - title: Reliability atlas
+        description: Planning Time Index by corridor and period.
+        path: example-dashboard.qmd
+        categories: [Live, App]
+      - title: Gap scoring model
+        description: Pedestrian network gaps ranked by people reached.
+        path: example-landing.qmd
+        categories: [Archive, Model]
+# Full-bleed hero and band sections live in example-landing.qmd: they cover the TOC.
+---
+
+# Typography and links
+
+Body text is Poppins at 16px with a 1.6 line height. Headings are Inter. Here is [a standard link](https://example.com), some `inline code`, and a footnote.[^1]
+
+## Second-level heading
+
+### Third-level heading
+
+#### Fourth-level heading
+
+> Blockquotes carry a 4px rule in the bright blue and softer text.
+
+[^1]: Footnotes use the same body type at a smaller size.
+
+# Buttons and chips
+
+[Primary action](#){.btn .btn-primary} [Outline](#){.btn .btn-outline-primary} [Small](#){.btn .btn-primary .btn-sm}
+
+[Active transportation]{.wf-tdm-chip} [Equity]{.wf-tdm-chip} [Data]{.wf-tdm-chip}
+
+# Callouts
+
+::: {.callout-note}
+## Note
+PTI is unitless. A value of 1.5 means a 20-minute free-flow trip needs 30 minutes of budget.
+:::
+
+::: {.callout-tip}
+## Tip
+Filter to non-holiday weekdays before computing percentiles.
+:::
+
+::: {.callout-important}
+## Important
+Segments with fewer than 200 valid observations are excluded rather than imputed.
+:::
+
+::: {.callout-warning}
+## Warning
+Do not compare PTI across periods with different free-flow baselines.
+:::
+
+::: {.callout-caution collapse="true"}
+## Caution (collapsible)
+Rebuilding the network invalidates cached segment IDs. Re-run `make segments` first.
+:::
+
+# Listings
+
+Grid listings get the card surface (`--wf-tdm-card-bg`, a light blue that differs from the page and from `.wf-tdm-band-alt`), a banner and a hover lift. Banners are `assets/cards/{navy,mid,teal,bright,brick}.svg` with `image-height: 84px`; the decorative-image script gives them an empty `alt`. A site must list the banners under `project.resources` (see the README).
+
+::: {#demo-grid}
+:::
+
+Table listings keep titles at body size, and category chips keep AA contrast.
+
+::: {#demo-table}
+:::
+
+# Code
+
+```{.r filename="R/score-gaps.R"}
+# People within 400 m of either end of a gap
+gaps <- read_sf("data/gaps.gpkg") |>
+  mutate(
+    reach = st_reach(geometry, pop, 400),
+    score = rescale(reach) * 0.6 + rescale(jobs) * 0.4
+  ) |>
+  arrange(desc(score))
+```
+
+```{.python filename="py/reliability.py"}
+import pandas as pd
+
+df = speeds.query("~is_holiday and period == 'am_peak'")
+pti = (df.groupby("segment_id")
+         .agg(tt_95=("tt", lambda s: s.quantile(0.95)),
+              tt_ff=("tt_ff", "first"))
+         .assign(pti=lambda d: d.tt_95 / d.tt_ff))
+```
+
+::: {.panel-tabset}
+
+## R
+
+```{.r}
+library(dplyr)
+pti <- speeds |> group_by(segment_id) |> summarise(pti = quantile(tt, 0.95) / first(tt_ff))
+```
+
+## Python
+
+```{.python}
+pti = df.groupby("segment_id").tt.quantile(0.95) / df.groupby("segment_id").tt_ff.first()
+```
+
+## SQL
+
+```{.sql}
+SELECT segment_id, PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY tt) / MIN(tt_ff) AS pti
+FROM speeds GROUP BY segment_id;
+```
+
+:::
+
+# Tables
+
+| Route               | Mode          | Weekday boardings | Change vs 2023 |
+|:--------------------|:--------------|------------------:|---------------:|
+| Route 200 · State St | Bus           |            14,820 |           +6.2% |
+| Red Line            | Light rail    |            12,950 |           +3.1% |
+| Route 830 · 3500 S  | Bus           |             9,410 |           −1.4% |
+| FrontRunner         | Commuter rail |             7,640 |           +8.9% |
+
+: Sample weekday boardings. Prototype data. {.striped .hover}
+
+# Charts
+
+```{ojs}
+//| echo: false
+import {wftdmColors, wftdmPlot} from "./_extensions/WFRCAnalytics/wf-tdm-brand/assets/charts/wf-tdm-charts.js"
+data = [
+  {county: "Salt Lake", share: 58.4}, {county: "Utah", share: 17.2},
+  {county: "Davis", share: 9.1}, {county: "Weber", share: 6.3},
+  {county: "Tooele", share: 1.1}, {county: "Box Elder", share: 0.6}
+]
+wftdmPlot({
+  Plot,
+  marginLeft: 80, width: 640,
+  x: {label: "Share of boardings (%)", grid: true},
+  y: {label: null},
+  marks: [
+    Plot.barX(data, {x: "share", y: "county", sort: {y: "-x"}, fill: wftdmColors()[0], rx: 4, tip: true}),
+    Plot.text(data, {x: "share", y: "county", text: d => d.share.toFixed(1) + "%", dx: 6, textAnchor: "start", fill: "currentColor"})
+  ]
+})
+```
+
+A line has no tooltip of its own, and a tooltip ignores the axis format, so `wftdmPointerTip` and `tipFormat` supply both.
+
+```{ojs}
+//| echo: false
+import {wftdmTip, tipFormat, wftdmPointerTip} from "./_extensions/WFRCAnalytics/wf-tdm-brand/assets/charts/wf-tdm-charts.js"
+trend = [2019, 2020, 2021, 2022, 2023, 2024].map((year, i) => ({year, trips: [41200, 23800, 31500, 38900, 44700, 47250][i]}))
+wftdmPlot({
+  Plot,
+  width: 640,
+  x: {label: null, tickFormat: "d"},
+  y: {label: "Weekday trips", tickFormat: tipFormat.compact, grid: true},
+  marks: [
+    Plot.lineY(trend, {x: "year", y: "trips", stroke: wftdmColors()[0], strokeWidth: 2}),
+    Plot.dot(trend, {x: "year", y: "trips", fill: wftdmColors()[0]}),
+    wftdmPointerTip(Plot, trend, {x: "year", y: "trips", title: d => `${d.year}\n${tipFormat.number()(d.trips)} trips`})
+  ]
+})
+```
+
+# Inputs
+
+```{ojs}
+//| panel: input
+viewof fruit = Inputs.select(["Apple", "Banana", "Cherry"], {label: "Pick a fruit"})
+```
+
+Selected: `{ojs} fruit`
+
+<details>
+<summary>Show the validation checks</summary>
+
+Rank correlation with the 2023 floating-car runs was 0.91 on the sample corridors.
+
+</details>

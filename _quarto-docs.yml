@@ -1,0 +1,51 @@
+# Profile for this repo's own documentation site. GitHub Actions renders it into docs/ and
+# publishes that folder with GitHub Pages (.github/workflows/pages.yml); docs/ is not committed.
+#   quarto render --profile docs        quarto preview --profile docs
+# The default config (_quarto.yml) is the starter that `quarto use template` copies, so everything
+# that only documents the extension lives here or in files named in .quartoignore.
+
+project:
+  output-dir: docs
+  resources:
+    - _extensions/WFRCAnalytics/wf-tdm-brand/assets/logo/**/*.png
+    - _extensions/WFRCAnalytics/wf-tdm-brand/assets/fonts/*.woff2
+
+website:
+  title: "WF-TDM brand"
+  description: "The Quarto brand extension and starter template for WF-TDM documentation sites."
+  site-url: "https://wfrcanalytics.github.io/wf-tdm-brand"
+  # Appends to the starter's sidebar (Home), which carries the WFRC + MAG logos at its foot.
+  sidebar:
+    contents:
+      - brand-guide.qmd
+      - customize.qmd
+      - section: Examples
+        contents:
+          - example.qmd
+          - example-landing.qmd
+          - example-dashboard.qmd
+          - example-slides.qmd
+      - migrate.qmd
+  navbar:
+    left:
+      - href: brand-guide.qmd
+        text: Brand guide
+      - href: customize.qmd
+        text: Customizing
+      - text: Examples
+        menu:
+          - href: example.qmd
+            text: Components
+          - href: example-landing.qmd
+            text: Landing page
+          - href: example-dashboard.qmd
+            text: Dashboard
+          - href: example-slides.qmd
+            text: Slides
+          - href: example-report.qmd
+            text: Report (PDF)
+      - href: migrate.qmd
+        text: Migrating
+      - href: https://github.com/WFRCAnalytics/wf-tdm-brand#readme
+        text: README
+        target: _blank

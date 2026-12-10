@@ -1,0 +1,42 @@
+# _quarto.yml: the starter project for a WF-TDM Quarto site.
+#
+# `quarto use template WFRCAnalytics/wf-tdm-brand` copies this file with index.qmd and installs
+# the wf-tdm-brand extension. Everything org-wide (theme, highlight style, layout,
+# navbar social menu, footer, freeze) comes from wf-tdm-shared.yml, so a site only states what is its own.
+#
+# The documentation site for this repo is the same project rendered with `--profile docs`
+# (see _quarto-docs.yml). The starter never sees those pages.
+
+project:
+  type: website
+  # Quarto does not copy extension files into the output; the card banners must be listed.
+  resources:
+    - _extensions/WFRCAnalytics/wf-tdm-brand/assets/cards/*.svg
+  # Required path: Quarto does not discover a brand file inside an extension.
+  # For offline builds or no request to Google Fonts, use brand-offline.yml instead.
+  brand: _extensions/WFRCAnalytics/wf-tdm-brand/brand.yml
+
+metadata-files:
+  - _extensions/WFRCAnalytics/wf-tdm-brand/wf-tdm-shared.yml
+  # Anything this site does differently from the org defaults goes in _site.yml, listed after the
+  # shared file so it wins (a value in the shared file beats the same key in this file). See _site.yml
+  # and https://wfrcanalytics.github.io/wf-tdm-brand/customize.html
+  - _site.yml
+
+website:
+  title: "My WF-TDM site"                                   # TODO: your site's name
+  description: "One sentence about what this site offers." # TODO
+  site-url: "https://wfrcanalytics.github.io/my-site"      # TODO: where it will be published
+  sidebar:
+    style: docked
+    search: false
+    # WFRC and MAG, the two MPOs behind the TDM, at the foot of the sidebar
+    logo: _extensions/WFRCAnalytics/wf-tdm-brand/assets/logo/partners/wfrc-mag-logos.png
+    logo-alt: "Wasatch Front Regional Council and Mountainland Association of Governments"
+    contents:
+      - text: Home
+        href: index.qmd
+
+# Quarto lists (navbar items, footer links) append across config levels instead of replacing.
+# Do not repeat the navbar `right`/`tools` or `page-footer` lists that wf-tdm-shared.yml already
+# supplies, or they appear twice.
