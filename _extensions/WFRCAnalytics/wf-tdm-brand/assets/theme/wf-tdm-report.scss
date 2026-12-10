@@ -477,6 +477,10 @@ $wf-tdm-geo-tint-soft: mix($wf-tdm-accent, $wf-tdm-bg, 9%);
   height: 560px;
 }
 
+// Chart legend: a small title above Plot's color swatches (the report's Legend() helper)
+.wf-tdm-legend { margin: 0.25rem 0 0.5rem; }
+.wf-tdm-legend-title { font-size: 0.72rem; font-weight: 700; color: $wf-tdm-ink-2; margin-bottom: 0.1rem; }
+
 // ── 7  Report chart grids ────────────────────────────────────────────────────
 // Small-multiple dumbbell charts: three across (trip purposes) or two (transit modes)
 .wf-tdm-dumbbell-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 20px; }
