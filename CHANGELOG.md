@@ -2,6 +2,9 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.3.0** — Phase bands on the run slider.
+- **`.wf-tdm-run-phases` / `.wf-tdm-run-phase`** (`wf-tdm-report.scss` section 2): labelled bands under the slider's tick labels, one per stretch of runs that share a phase; the selected run's band is highlighted (`.is-current`). Hidden on phones, like the tick labels.
+
 **1.2.0** — Run slider; partner logos in the footer.
 - **The run selector is a slider** (`.wf-tdm-run-slider`, in `wf-tdm-report.scss` section 2): step buttons and the run's ID, a track with one tick per run (release runs starred, `.wf-tdm-run-star`), tick labels, and the selected run's description, release and position to the right (`.wf-tdm-run-info`). A transparent native range input sits on the track, so keyboard, touch and screen readers get a real slider. `.wf-tdm-run-subnav-input` and `.wf-tdm-run-subnav-note` (the old dropdown) are removed.
 - **Partner logos in the footer** (`.wf-tdm-partner-logos`, in `wf-tdm-overrides.scss`): for a site with top-bar menus and no sidebar, a span around the WFRC + MAG logos in `website.page-footer.center` sets them on a white chip.
