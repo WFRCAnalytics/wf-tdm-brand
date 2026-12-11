@@ -2,6 +2,11 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.5.0** — Map loading placeholders; previous / next links without a sidebar; chart legend title.
+- **`.wf-tdm-legend` / `.wf-tdm-legend-title`** (`wf-tdm-report.scss` section 6): a small title above Plot's color swatches, for a report's own Legend() helper.
+- **Map placeholders** (`wf-tdm-report.scss` section 6). A map cell marked `//| classes: wf-tdm-map-cell` shows a "Loading map…" box in its slot while it waits on data (Observable marks the pending slot `.observablehq--running`). A map container marked `.wf-tdm-map.is-loading` shows a small "Loading map…" pill until the site's OJS removes the class (on MapLibre's first `idle`). Both pulse gently, and not at all with reduced motion.
+- **`assets/js/page-nav.html`**, in `include-after-body` with `a11y-fixes.html`: previous / next links at the foot of each page, in the order of the navbar's menus, with the menu's name above each title (`.wf-tdm-page-nav-section`). Quarto's own page navigation needs a sidebar; the script does nothing where Quarto already drew it or the page is in no menu.
+
 **1.4.0** — Geography tables; quieter slider focus; chart legend titles fixed.
 - **Fix: `.title` scoped to the page title** (`h1.title`, `.quarto-title .title`) in `wf-tdm-overrides.scss`. The bare `.title` rule (from wfrc-brand) also sized d3 color-legend titles (`<text class="title">`) at 2.25rem.
 - **`.wf-tdm-geo-table`** (`wf-tdm-report.scss` section 6): one small table per county or region, its name in a vertical strip (`.wf-tdm-geo-table-label`) and a subtotal row (`tr.is-total`), both in a light-orange tint of the accent.
