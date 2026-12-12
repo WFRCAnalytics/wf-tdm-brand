@@ -1,0 +1,65 @@
+<script>
+// Status banner: keeps the first line of a page's status disclaimer in view while scrolling.
+// A site marks its banner with .wf-tdm-status-banner (any element, e.g. a callout at the top of
+// every page from include-before-body; Practice Guide 1.5: every page, not dismissible). Once the
+// banner scrolls up under the site header, a copy is pinned just below the header, cut to its first
+// line, with a More button that opens the whole text. The banner itself never moves, so nothing on
+// the page shifts, and screen readers and print see it once, in full. Does nothing on a page with
+// no banner. Included on every page through wf-tdm-shared.yml (format.html.include-after-body).
+(function () {
+  function init() {
+    var banner = document.querySelector('.wf-tdm-status-banner');
+    if (!banner || !('IntersectionObserver' in window)) return;
+    var header = document.getElementById('quarto-header');
+
+    var pinned = banner.cloneNode(true);
+    pinned.removeAttribute('id');
+    pinned.classList.add('wf-tdm-status-banner-pinned');
+    pinned.setAttribute('aria-hidden', 'true');   // the banner above is the one read aloud
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'wf-tdm-status-banner-more';
+    button.setAttribute('tabindex', '-1');
+    button.textContent = 'More';
+    button.addEventListener('click', function () {
+      var open = pinned.classList.toggle('is-open');
+      button.textContent = open ? 'Less' : 'More';
+    });
+    pinned.appendChild(button);
+    document.body.appendChild(pinned);
+
+    // Below whatever the header shows: Quarto's headroom header slides away on scroll-down
+    // unless the site pins it, and a site may add a bar inside it (the run selector).
+    function headerBottom() {
+      if (!header) return 0;
+      return Math.max(0, header.getBoundingClientRect().bottom);
+    }
+    function place() {
+      var r = banner.getBoundingClientRect();
+      pinned.style.top = headerBottom() + 'px';
+      pinned.style.left = r.left + 'px';
+      pinned.style.width = r.width + 'px';
+    }
+    var shown = false, ticking = false;
+    function update() {
+      ticking = false;
+      shown = banner.getBoundingClientRect().bottom < headerBottom();
+      pinned.classList.toggle('is-shown', shown);
+      if (!shown && pinned.classList.contains('is-open')) {
+        pinned.classList.remove('is-open');
+        button.textContent = 'More';
+      }
+      if (shown) place();
+    }
+    function request() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    if (header && 'ResizeObserver' in window) new ResizeObserver(request).observe(header);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

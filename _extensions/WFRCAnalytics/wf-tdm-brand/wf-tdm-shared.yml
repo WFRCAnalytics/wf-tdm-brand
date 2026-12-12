@@ -117,6 +117,8 @@ format:
       - _extensions/WFRCAnalytics/wf-tdm-brand/assets/js/a11y-fixes.html
       # Previous / next links for sites with top-bar menus and no sidebar (Quarto's own need a sidebar).
       - _extensions/WFRCAnalytics/wf-tdm-brand/assets/js/page-nav.html
+      # Keeps the first line of a .wf-tdm-status-banner disclaimer pinned under the header while scrolling.
+      - _extensions/WFRCAnalytics/wf-tdm-brand/assets/js/status-banner.html
     axe: true
     page-layout: full
     toc: true

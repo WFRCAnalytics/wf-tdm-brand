@@ -492,3 +492,31 @@ $wf-tdm-geo-tint-soft: mix($wf-tdm-accent, $wf-tdm-bg, 9%);
 .wf-tdm-segment-grid { display: grid; grid-template-columns: repeat(2, minmax(360px, 1fr)); gap: 0.75rem; align-items: start; }
 .wf-tdm-segment-chart h4 { font-size: 0.95rem; margin: 0 0 0.25rem 0; line-height: 1.25; }
 @media (max-width: 960px) { .wf-tdm-segment-grid { grid-template-columns: 1fr; } }
+
+// ── 8  Status banner ─────────────────────────────────────────────────────────
+// A page's status disclaimer (.wf-tdm-status-banner, e.g. a callout at the top of every page).
+// assets/js/status-banner.html pins a copy of it under the site header once it scrolls away,
+// cut to its first line, with a More button (.wf-tdm-status-banner-more) that opens the whole
+// text. The copy is fixed, opaque, and hidden until the banner has scrolled out of view.
+.wf-tdm-status-banner-pinned {
+  position: fixed; z-index: 1020;  // under the navbar (1030) and its menus
+  display: none; margin: 0 !important;
+  background: $wf-tdm-bg;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  &.is-shown { display: block; }
+  // one line, cut with an ellipsis, room on the right for the button
+  &:not(.is-open) p {
+    margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding-right: 4.5rem;
+  }
+  &.is-open p { margin: 0; padding-right: 4.5rem; }
+  .callout-body-container { min-width: 0; }  // let the flex child shrink so the ellipsis shows
+}
+.wf-tdm-status-banner-more {
+  position: absolute; top: 50%; right: 0.6rem; transform: translateY(-50%);
+  padding: 0.1rem 0.6rem; font-size: 0.8rem;
+  color: $wf-tdm-ink; background: $wf-tdm-surface-2;
+  border: 1px solid $wf-tdm-line-strong; border-radius: 4px; cursor: pointer;
+  .is-open > & { top: 0.6rem; transform: none; }
+}
+@media print { .wf-tdm-status-banner-pinned { display: none !important; } }

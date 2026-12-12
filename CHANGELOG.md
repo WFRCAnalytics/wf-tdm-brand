@@ -2,6 +2,9 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.6.0** — Status banner pinned under the header.
+- **`.wf-tdm-status-banner`** and **`assets/js/status-banner.html`** (in `include-after-body` after `page-nav.html`, in both `_extension.yml` and `wf-tdm-shared.yml`): once a page's status disclaimer scrolls under the site header, a copy is pinned just below the header (`.wf-tdm-status-banner-pinned`, `wf-tdm-report.scss` section 8), cut to its first line with a **More** button (`.wf-tdm-status-banner-more`) that opens the whole text. The banner itself stays in place, so the page does not shift; the copy is `aria-hidden` and hidden in print. For the Practice Guide 1.5 disclaimers.
+
 **1.5.0** — Map loading placeholders; previous / next links without a sidebar; chart legend title.
 - **`.wf-tdm-legend` / `.wf-tdm-legend-title`** (`wf-tdm-report.scss` section 6): a small title above Plot's color swatches, for a report's own Legend() helper.
 - **Map placeholders** (`wf-tdm-report.scss` section 6). A map cell marked `//| classes: wf-tdm-map-cell` shows a "Loading map…" box in its slot while it waits on data (Observable marks the pending slot `.observablehq--running`). A map container marked `.wf-tdm-map.is-loading` shows a small "Loading map…" pill until the site's OJS removes the class (on MapLibre's first `idle`). Both pulse gently, and not at all with reduced motion.

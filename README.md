@@ -159,6 +159,21 @@ Banners are decorative. Quarto drops `image-alt: ""`, so the bundled script (`as
 
 ---
 
+## Status banner
+
+A site's status disclaimer (Practice Guide 1.5: at the top of every page, not dismissible) goes in an element marked `.wf-tdm-status-banner`, usually a callout written to every page with `include-before-body`:
+
+```html
+<div class="callout callout-style-simple callout-warning wf-tdm-status-banner" role="note">
+  <div class="callout-body d-flex">
+    <div class="callout-icon-container"><i class="callout-icon"></i></div>
+    <div class="callout-body-container"><p><strong>WORKING MATERIAL</strong> (date). …</p></div>
+  </div>
+</div>
+```
+
+Once the banner scrolls up under the site header, `assets/js/status-banner.html` pins a copy of it just below the header (below the run selector too, where a site has one), cut to its first line, with a **More** button that opens the whole text. The banner itself never moves, so nothing on the page shifts, and screen readers and print see it once, in full. Pages without the class are unaffected.
+
 ## Site scripts
 
 `wf-tdm-shared.yml` sets `format.html.include-after-body` to the accessibility script. Quarto does not merge two `include-after-body` values here: when a site sets its own in `_quarto.yml`, only one applies (in a test render the extension's script won and the site's was dropped).
@@ -325,7 +340,7 @@ _extensions/WFRCAnalytics/wf-tdm-brand/
     │   └── wf-tdm-{light,dark}.theme   syntax highlighting palettes (Pandoc format)
     ├── fonts/                    Poppins, Inter, Fira Code (woff2 and ttf)
     ├── charts/                   R, Python and Observable JS helpers
-    ├── js/                       a11y-fixes.html (accessibility repairs), page-nav.html (previous / next links from the navbar menus)
+    ├── js/                       a11y-fixes.html (accessibility repairs), page-nav.html (previous / next links from the navbar menus), status-banner.html (pinned status line)
     └── logo/
 ```
 

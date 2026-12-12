@@ -173,3 +173,13 @@ def test_plotly_accepts_the_template():
     go = pytest.importorskip("plotly.graph_objects")
     fig = go.Figure(go.Scatter(x=[1, 2], y=[1, 2]), layout=dict(template=wftdm.plotly_template()))
     assert fig.layout.template.layout.colorway[0] == wftdm.palette(5)[0]
+
+
+def test_shared_and_extension_include_the_same_site_scripts():
+    # Sites on wf-tdm-shared.yml and sites on the extension's own format get the same scripts
+    # (accessibility fixes, previous / next links, pinned status banner).
+    ext = load("_extension.yml")["contributes"]["formats"]["html"]["include-after-body"]
+    shared = load("wf-tdm-shared.yml")["format"]["html"]["include-after-body"]
+    assert [Path(p).name for p in shared] == [Path(p).name for p in ext]
+    for script in ext:
+        assert (EXT / script).is_file(), f"{script} is missing"
