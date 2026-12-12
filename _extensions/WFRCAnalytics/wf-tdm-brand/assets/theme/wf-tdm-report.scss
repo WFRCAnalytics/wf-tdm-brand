@@ -212,11 +212,18 @@ a.wf-tdm-sc-pop-open { white-space: nowrap; }
 .wf-tdm-sc-se-table th, .wf-tdm-sc-se-table td { padding: 2px 10px; text-align: right; }
 .wf-tdm-sc-se-table th:nth-child(-n+2), .wf-tdm-sc-se-table td:nth-child(-n+2) { text-align: left; }
 .wf-tdm-sc-headline { width: 100%; }
-.wf-tdm-sc-headline td:nth-child(2) { min-width: 20rem; }
-.wf-tdm-sc-headline td:nth-child(5) { min-width: 9rem; }
+.wf-tdm-sc-headline > tbody > tr > td:nth-child(2) { min-width: 20rem; }
+.wf-tdm-sc-headline > tbody > tr > td:nth-child(5) { min-width: 9rem; }
 .wf-tdm-sc-headline .wf-tdm-sc-count { display: block; white-space: nowrap; }
 .wf-tdm-sc-headline .wf-tdm-sc-count + .wf-tdm-sc-count { margin-top: 4px; }
 .wf-tdm-sc-headline tr.wf-tdm-sc-missing td { color: $wf-tdm-ink-2; }
+// a check's line opens its groups in the row below (.wf-tdm-sc-detail)
+.wf-tdm-sc-headline tr.wf-tdm-sc-expand { cursor: pointer; }
+.wf-tdm-sc-headline tr.wf-tdm-sc-expand:hover > td { background: $wf-tdm-surface-2; }
+.wf-tdm-sc-expand-arrow { display: inline-block; width: 1.1em; color: $wf-tdm-ink-2; transition: transform 0.15s; }
+tr.wf-tdm-sc-expand.is-open .wf-tdm-sc-expand-arrow { transform: rotate(90deg); }
+.wf-tdm-sc-headline tr.wf-tdm-sc-detail > td { padding: 0.3rem 0.6rem 0.8rem 2rem; background: $wf-tdm-surface-2; }
+.wf-tdm-sc-headline tr.wf-tdm-sc-detail .wf-tdm-sc-table { margin: 0.3rem 0 0; }
 .wf-tdm-sc-aq { width: 100%; }
 .wf-tdm-sc-aq td { vertical-align: top; }
 .wf-tdm-sc-aq td:nth-child(2) { min-width: 14rem; }

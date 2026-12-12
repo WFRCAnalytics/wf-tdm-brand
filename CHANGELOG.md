@@ -2,6 +2,10 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.9.0** — Scorecard checks that open in place.
+- **`tr.wf-tdm-sc-expand` / `tr.wf-tdm-sc-detail`** (`wf-tdm-report.scss`, scorecard): a check's line in `.wf-tdm-sc-headline` is clickable and opens its groups in the row below, with a turning arrow (`.wf-tdm-sc-expand-arrow`, `.is-open`).
+- **Fix:** `.wf-tdm-sc-headline`'s column widths apply to its own cells only, not to a table nested inside it.
+
 **1.8.0** — Sensitivity tests as a grid and cards.
 - **`.wf-tdm-sens-grid`** (`wf-tdm-report.scss`, Sensitivity): an overview table, one row per test with one status dot per result (`.wf-tdm-sens-dots`); a row is clickable and highlights on hover.
 - **`.wf-tdm-sens-card`**: one `<details>` block per test, its results in a three-column `.wf-tdm-sens-table`, and the sources of its expectations folded in `.wf-tdm-sens-sources`.
