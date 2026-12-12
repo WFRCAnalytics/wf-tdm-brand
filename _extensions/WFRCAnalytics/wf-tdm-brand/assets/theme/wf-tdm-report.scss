@@ -498,6 +498,16 @@ $wf-tdm-geo-tint-soft: mix($wf-tdm-accent, $wf-tdm-bg, 9%);
 // assets/js/status-banner.html pins a copy of it under the site header once it scrolls away,
 // cut to its first line, with a More button (.wf-tdm-status-banner-more) that opens the whole
 // text. The copy is fixed, opaque, and hidden until the banner has scrolled out of view.
+// Markdown form: a div around a block quote, in light orange (a dark tint in dark mode). A banner
+// made from a callout keeps the callout's own colors.
+.wf-tdm-status-banner > blockquote {
+  background: $wf-tdm-draft;
+  color: $wf-tdm-ink;
+  border-left-color: $wf-tdm-accent;
+  padding: 0.75rem 1rem;
+  > p:last-child { margin-bottom: 0; }
+}
+.wf-tdm-status-banner-pinned > blockquote { margin: 0; }
 .wf-tdm-status-banner-pinned {
   position: fixed; z-index: 1020;  // under the navbar (1030) and its menus
   display: none; margin: 0 !important;

@@ -103,6 +103,7 @@ color:
     wf-tdm-band: "#F4F2EF"        # alternate section band (taupe tint from the live site)
     wf-tdm-mist: "#EAF0F4"        # raised surface, tab panes
     wf-tdm-card: "#E8F5FA"        # card surface: bright blue 9% over white; apart from the page and wf-tdm-band
+    wf-tdm-draft: "#FDE8D3"       # light orange fill of the status banner
     wf-tdm-hairline: "#D9E0E5"
     wf-tdm-code: "#EEF2F5"
     wf-tdm-ink: "#16232C"
@@ -115,6 +116,7 @@ color:
     wf-tdm-night-raised: "#17384F"
     wf-tdm-night-card: "#17384F"  # card surface on dark; apart from the page and wf-tdm-night-band
     wf-tdm-night-card-line: "#2F6286"  # card border on dark (light mode mixes bright blue 24% into the hairline)
+    wf-tdm-night-draft: "#47291D" # status banner fill on dark
     wf-tdm-night-line: "#264A63"
     wf-tdm-night-code: "#0F2B40"
     wf-tdm-night-block: "#14405E" # navy color block on dark

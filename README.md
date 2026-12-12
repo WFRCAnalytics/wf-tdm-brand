@@ -172,6 +172,16 @@ A site's status disclaimer (Practice Guide 1.5: at the top of every page, not di
 </div>
 ```
 
+Or write it in Markdown, as a block quote inside a `.wf-tdm-status-banner` div, for a light orange banner (a dark tint in dark mode). Save it once as `_banner.md`:
+
+```markdown
+::: {.wf-tdm-status-banner}
+> **DRAFT for review.** Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/my-site/issues).
+:::
+```
+
+Then put `{{< include /_banner.md >}}` below the front matter of each page. No CSS is needed in the site.
+
 Once the banner scrolls up under the site header, `assets/js/status-banner.html` pins a copy of it just below the header (below the run selector too, where a site has one), cut to its first line, with a **More** button that opens the whole text. The banner itself never moves, so nothing on the page shifts, and screen readers and print see it once, in full. Pages without the class are unaffected.
 
 ## Site scripts

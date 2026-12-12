@@ -2,6 +2,9 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.7.0** — Light orange status banner, written in Markdown.
+- **`.wf-tdm-status-banner` around a block quote** (`wf-tdm-report.scss` section 8): a light orange background and an orange left edge, with a dark tint in dark mode (new palette colors `wf-tdm-draft` and `wf-tdm-night-draft`, role `$wf-tdm-draft`). A banner made from a callout looks the same as before. First used in the Practice Guide.
+
 **1.6.0** — Status banner pinned under the header.
 - **`.wf-tdm-status-banner`** and **`assets/js/status-banner.html`** (in `include-after-body` after `page-nav.html`, in both `_extension.yml` and `wf-tdm-shared.yml`): once a page's status disclaimer scrolls under the site header, a copy is pinned just below the header (`.wf-tdm-status-banner-pinned`, `wf-tdm-report.scss` section 8), cut to its first line with a **More** button (`.wf-tdm-status-banner-more`) that opens the whole text. The banner itself stays in place, so the page does not shift; the copy is `aria-hidden` and hidden in print. For the Practice Guide 1.5 disclaimers.
 
