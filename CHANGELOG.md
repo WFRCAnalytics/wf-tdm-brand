@@ -2,6 +2,10 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.8.0** — Sensitivity tests as a grid and cards.
+- **`.wf-tdm-sens-grid`** (`wf-tdm-report.scss`, Sensitivity): an overview table, one row per test with one status dot per result (`.wf-tdm-sens-dots`); a row is clickable and highlights on hover.
+- **`.wf-tdm-sens-card`**: one `<details>` block per test, its results in a three-column `.wf-tdm-sens-table`, and the sources of its expectations folded in `.wf-tdm-sens-sources`.
+
 **1.7.0** — Light orange status banner, written in Markdown.
 - **`.wf-tdm-status-banner` around a block quote** (`wf-tdm-report.scss` section 8): a light orange background and an orange left edge, with a dark tint in dark mode (new palette colors `wf-tdm-draft` and `wf-tdm-night-draft`, role `$wf-tdm-draft`). A banner made from a callout looks the same as before. First used in the Practice Guide.
 

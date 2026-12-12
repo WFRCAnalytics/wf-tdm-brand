@@ -407,6 +407,25 @@ a.wf-tdm-stepchk-limits { color: inherit; text-decoration: underline dotted; }
 .wf-tdm-sens-nowrap { white-space: nowrap; }
 .wf-tdm-sens-source { color: $wf-tdm-ink-2; font-size: 0.8rem; max-width: 26rem; }
 .wf-tdm-sens-set { margin: 0.5rem 0 0.2rem; }
+// overview grid: one row per scenario, one dot per metric; a row opens its card
+.wf-tdm-sens-grid { border-collapse: collapse; font-size: 0.86rem; margin: 0.4rem 0 1rem; }
+.wf-tdm-sens-grid th, .wf-tdm-sens-grid td { padding: 3px 10px; border-bottom: 1px solid $wf-tdm-line; text-align: left; vertical-align: middle; }
+.wf-tdm-sens-grid th { font-weight: 600; font-size: 0.8rem; }
+.wf-tdm-sens-grid tbody tr { cursor: pointer; }
+.wf-tdm-sens-grid tbody tr:hover td { background: $wf-tdm-surface-2; }
+.wf-tdm-sens-dots { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.wf-tdm-sens-dots .wf-tdm-sc-dot { margin-right: 0; }
+// one card per scenario: a details block, its metrics in a three-column table
+.wf-tdm-sens-card { border: 1px solid $wf-tdm-line; border-radius: 6px; margin: 0.4rem 0; padding: 0.35rem 0.8rem; }
+.wf-tdm-sens-card > summary { cursor: pointer; }
+.wf-tdm-sens-card > summary > span { margin-right: 0.7rem; }
+.wf-tdm-sens-card > summary code { font-weight: 600; }
+.wf-tdm-sens-card .wf-tdm-sens-table { margin: 0.4rem 0; }
+.wf-tdm-sens-card .wf-tdm-sens-table td:first-child { width: 34%; }
+.wf-tdm-sens-card .wf-tdm-sens-table td:nth-child(2) { width: 22%; }
+.wf-tdm-sens-sources { margin: 0.2rem 0 0.3rem; color: $wf-tdm-ink-2; font-size: 0.8rem; }
+.wf-tdm-sens-sources > summary { cursor: pointer; }
+.wf-tdm-sens-sources ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
 
 // VMT trends
 .wf-tdm-vt-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.5rem 0 1rem; }
