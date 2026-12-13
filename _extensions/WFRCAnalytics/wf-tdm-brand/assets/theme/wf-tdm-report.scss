@@ -269,7 +269,11 @@ tr.wf-tdm-sc-expand.is-open .wf-tdm-sc-expand-arrow { transform: rotate(90deg); 
 .wf-tdm-sc-flagged { list-style: none; padding-left: 0; }
 .wf-tdm-sc-flagged li { margin: 0.15rem 0; }
 .wf-tdm-sc-panels { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
-.wf-tdm-sc-panel-title { font-weight: 600; font-size: 0.9rem; }
+.wf-tdm-sc-panel { width: 320px; flex: none; }
+// a long group name wraps to two lines at most (full name on hover); the space for two
+// lines is kept on every title, so the charts in a row stay level
+.wf-tdm-sc-panel-title { font-weight: 600; font-size: 0.9rem; line-height: 1.25; min-height: 2.5em;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .wf-tdm-sc-panel-smalln { background: $wf-tdm-bg-alt; border-radius: 4px; }
 
 // Collapsible sections

@@ -2,6 +2,9 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.10.0** — Scorecard trend panels stay in line.
+- **`.wf-tdm-sc-panel`** (`wf-tdm-report.scss`, scorecard): a fixed 320px width, so a long panel title can't widen its panel and push the next chart over; **`.wf-tdm-sc-panel-title`** wraps to two lines at most, with the room for two kept on every title so a row's charts stay level.
+
 **1.9.0** — Scorecard checks that open in place.
 - **`tr.wf-tdm-sc-expand` / `tr.wf-tdm-sc-detail`** (`wf-tdm-report.scss`, scorecard): a check's line in `.wf-tdm-sc-headline` is clickable and opens its groups in the row below, with a turning arrow (`.wf-tdm-sc-expand-arrow`, `.is-open`).
 - **Fix:** `.wf-tdm-sc-headline`'s column widths apply to its own cells only, not to a table nested inside it.
