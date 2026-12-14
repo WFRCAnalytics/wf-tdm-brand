@@ -11,6 +11,12 @@
 // removed, so nothing is ever wrong, only less specific. `quarto preview` does not run post-render
 // scripts, so a preview shows those organization links until the next `quarto render`.
 //
+// A site whose repository is private (so the public would get a 404) sets WF_TDM_GITHUB_MENU in its
+// `_environment` file (Quarto reads it on every render):
+//   repo  (default)  the menu points at the site's repository, as above
+//   org              the menu stays on the organization page; no repository lookup
+//   none             the menu is removed
+//
 // Quarto runs this with its built-in Deno; there is nothing to install. Needs git only for the remote lookup.
 
 const ORG = "https://github.com/WFRCAnalytics";
@@ -51,11 +57,17 @@ async function hasDiscussions(repo: string): Promise<boolean> {
   }
 }
 
-const repo = await findRepo();
+const mode = (Deno.env.get("WF_TDM_GITHUB_MENU") ?? "repo").trim().toLowerCase();
+const repo = mode === "repo" ? await findRepo() : undefined;
 const url = repo ? `https://github.com/${repo}` : undefined;
 const discussions = repo ? await hasDiscussions(repo) : false;
-console.log(`github menu: ${url ?? "no repository found, links stay on the organization page"}` +
+if (mode === "none") console.log("github menu: removed (WF_TDM_GITHUB_MENU=none)");
+else if (mode === "org") console.log("github menu: organization page (WF_TDM_GITHUB_MENU=org)");
+else console.log(`github menu: ${url ?? "no repository found, links stay on the organization page"}` +
   (url ? (discussions ? " (Discussions on)" : " (Discussions off or unknown: no question item)") : ""));
+
+// The whole menu: Quarto's navbar tool dropdown whose toggle is titled "GitHub".
+const githubMenu = /<div class="dropdown">\s*<a[^>]*title="GitHub"[^>]*>[\s\S]*?<\/ul>\s*<\/div>/g;
 
 const questionItem = /<li>\s*<a[^>]*#wf-tdm-repo-discussions"[^>]*>[\s\S]*?<\/a>\s*<\/li>/g;
 
@@ -68,7 +80,9 @@ for (const file of files) {
   }
   if (!html.includes("#wf-tdm-repo")) continue;
   let out = discussions ? html : html.replace(questionItem, "");
-  if (url) {
+  if (mode === "none") {
+    out = out.replace(githubMenu, "");
+  } else if (url) {
     out = out
       .replaceAll(`${ORG}#wf-tdm-repo-issues`, `${url}/issues/new`)
       .replaceAll(`${ORG}#wf-tdm-repo-discussions`, `${url}/discussions/new/choose`)

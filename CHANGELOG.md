@@ -2,6 +2,9 @@
 
 All notable changes to the wf-tdm-brand extension. Bump `version` in `_extensions/WFRCAnalytics/wf-tdm-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.11.0** — A GitHub menu a private repository can turn off.
+- **`WF_TDM_GITHUB_MENU`** (`scripts/github-repo.ts`): a site sets it in its `_environment` file. `repo` (default) points the menu at the site's repository, as before; `org` keeps it on the organization page without looking up the repository; `none` removes the menu. For a public site built from a private repository, whose links would otherwise 404.
+
 **1.10.0** — Scorecard trend panels stay in line.
 - **`.wf-tdm-sc-panel`** (`wf-tdm-report.scss`, scorecard): a fixed 320px width, so a long panel title can't widen its panel and push the next chart over; **`.wf-tdm-sc-panel-title`** wraps to two lines at most, with the room for two kept on every title so a row's charts stay level.
 

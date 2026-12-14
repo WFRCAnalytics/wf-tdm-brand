@@ -115,7 +115,7 @@ The keys the shared file **does** set, and so the only ones you ever override in
 
 ## What you cannot do
 
-- **Remove a menu or the footer.** Lists (navbar items, tools, footer links) **append** across files, so `_site.yml` can add items but not take away the "Follow Us" menu, the GitHub menu or the footer links. A site that truly needs a different footer must keep a local copy of the shared file.
+- **Remove a menu or the footer.** Lists (navbar items, tools, footer links) **append** across files, so `_site.yml` can add items but not take away the "Follow Us" menu, the GitHub menu or the footer links. (The GitHub menu is the exception: `WF_TDM_GITHUB_MENU=none` in the site's `_environment` file removes it; see the README.) A site that truly needs a different footer must keep a local copy of the shared file.
 - **Change the theme.** Do not override `theme` or `highlight-style`. Colors and fonts come from `brand.yml`; see the [brand guide](brand-guide.qmd).
 - **Add your own GitHub menu.** It points at your repository by itself. A second one (`navbar.tools` with GitHub, or `repo-url` with `repo-actions`) would appear twice.
 - **Use `format: wf-tdm-brand-html` in a website.** It conflicts with the shared file's `format.html` and Quarto fails when it renders each page twice. Websites use plain `format: html`.

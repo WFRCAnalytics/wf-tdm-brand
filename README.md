@@ -198,6 +198,13 @@ Every site gets a GitHub menu in the navbar (Source Code, Report a Bug, and Ask 
 
 `quarto preview` does not run post-render scripts, so a preview shows the organization links until the next `quarto render`.
 
+**A site built from a private repository** would send the public to a 404. Set `WF_TDM_GITHUB_MENU` in the site's `_environment` file (a plain `NAME=value` file at the project root, which Quarto reads on every render): `org` keeps the menu on the organization page, `none` removes it. The default, `repo`, is the behavior above.
+
+```
+# _environment
+WF_TDM_GITHUB_MENU=none
+```
+
 **Do not add your own GitHub menu** (`navbar.tools` or `repo-url` with `repo-actions`): lists append, so it would appear twice.
 
 ---
